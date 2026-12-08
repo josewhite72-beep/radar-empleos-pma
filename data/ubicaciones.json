@@ -1,0 +1,28 @@
+[
+  { "id": "bocas-del-toro", "nombre": "Bocas del Toro", "tipo": "provincia", "distritos": [] },
+  { "id": "chiriqui", "nombre": "Chiriquí", "tipo": "provincia", "distritos": [] },
+  {
+    "id": "cocle",
+    "nombre": "Coclé",
+    "tipo": "provincia",
+    "distritos": [
+      { "id": "penonome", "nombre": "Penonomé" },
+      { "id": "aguadulce", "nombre": "Aguadulce" },
+      { "id": "anton", "nombre": "Antón", "corregimientos": ["El Valle", "Río Hato"] },
+      { "id": "nata", "nombre": "Natá" },
+      { "id": "la-pintada", "nombre": "La Pintada" },
+      { "id": "ola", "nombre": "Olá" }
+    ]
+  },
+  { "id": "colon", "nombre": "Colón", "tipo": "provincia", "distritos": [] },
+  { "id": "darien", "nombre": "Darién", "tipo": "provincia", "distritos": [] },
+  { "id": "herrera", "nombre": "Herrera", "tipo": "provincia", "distritos": [] },
+  { "id": "los-santos", "nombre": "Los Santos", "tipo": "provincia", "distritos": [] },
+  { "id": "panama", "nombre": "Panamá", "tipo": "provincia", "distritos": [] },
+  { "id": "panama-oeste", "nombre": "Panamá Oeste", "tipo": "provincia", "distritos": [] },
+  { "id": "veraguas", "nombre": "Veraguas", "tipo": "provincia", "distritos": [] },
+  { "id": "guna-yala", "nombre": "Guna Yala", "tipo": "comarca", "distritos": [] },
+  { "id": "embera-wounaan", "nombre": "Emberá-Wounaan", "tipo": "comarca", "distritos": [] },
+  { "id": "ngabe-bugle", "nombre": "Ngäbe-Buglé", "tipo": "comarca", "distritos": [] },
+  { "id": "naso-tjer-di", "nombre": "Naso Tjër Di", "tipo": "comarca", "distritos": [] }
+]

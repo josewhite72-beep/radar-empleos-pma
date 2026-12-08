@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ventas",
+    "nombre": "Ventas",
+    "palabras": ["vendedor", "asesor de ventas", "dependiente", "ejecutivo de ventas", "asesor comercial", "promotor", "mercaderista", "asociado de tienda"]
+  },
+  {
+    "id": "caja",
+    "nombre": "Caja",
+    "palabras": ["cajero", "cajera", "supervisor de caja", "asistente de caja", "operador de punto de venta"]
+  },
+  {
+    "id": "inventario",
+    "nombre": "Inventario y bodega",
+    "palabras": ["auxiliar de bodega", "almacenista", "surtidor", "encargado de inventario", "control de mercancía", "recepción de mercancía", "asociado de almacén", "ayudante de bodega"]
+  },
+  {
+    "id": "administracion",
+    "nombre": "Administración",
+    "palabras": ["asistente administrativo", "administrador de tienda", "encargado de sucursal", "subgerente", "asistente de gerencia", "oficinista"]
+  },
+  {
+    "id": "rrhh",
+    "nombre": "Recursos Humanos",
+    "palabras": ["recursos humanos", "asistente de recursos humanos", "analista de recursos humanos", "generalista", "reclutador", "coordinador de personal", "especialista de reclutamiento", "selección y reclutamiento", "auxiliar de planilla"]
+  },
+  {
+    "id": "secretaria",
+    "nombre": "Secretaría y recepción",
+    "palabras": ["secretaria", "secretario", "secretaria administrativa", "recepcionista", "asistente de oficina", "asistente ejecutivo", "secretaria de gerencia"]
+  },
+  {
+    "id": "operaciones",
+    "nombre": "Operaciones",
+    "palabras": ["ayudante general", "auxiliar operativo", "personal de mantenimiento", "encargado de local", "coordinador de operaciones"]
+  },
+  {
+    "id": "logistica",
+    "nombre": "Logística",
+    "palabras": ["despachador", "auxiliar de logística", "coordinador logístico", "abastecimiento", "distribución", "conductor", "rutero"]
+  },
+  {
+    "id": "atencion",
+    "nombre": "Atención al cliente",
+    "palabras": ["servicio al cliente", "atención al cliente", "atención al público", "ejecutivo de servicio", "asesor de atención", "call center"]
+  },
+  {
+    "id": "supervision",
+    "nombre": "Supervisión y dirección",
+    "palabras": ["supervisor", "coordinador", "jefe de departamento", "gerente de tienda", "gerente de operaciones", "gerente de sucursal"]
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "empleospanama",
+    "nombre": "Empleos Panamá (MITRADEL)",
+    "nivel": 1,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://empleospanama.gob.pa/",
+    "plantillas": {},
+    "nota": "Fuente oficial. La búsqueda genera una dirección cifrada: abrir la portada y buscar a mano."
+  },
+  {
+    "id": "mitradel",
+    "nombre": "MITRADEL",
+    "nivel": 1,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://www.mitradel.gob.pa/",
+    "plantillas": {},
+    "nota": "Ferias de empleo y reclutamientos focalizados."
+  },
+  {
+    "id": "empleoscocle",
+    "nombre": "Empleos Coclé",
+    "nivel": 1,
+    "estado": "CONFIRMADA CON LIMITACIONES",
+    "activa": true,
+    "url": "https://www.empleoscocle.com/empleos-en-cocle.php",
+    "provincias": ["cocle"],
+    "plantillas": {
+      "lugarProvincia": "https://www.empleoscocle.com/empleos-en-cocle.php",
+      "lugarDistrito": "https://www.empleoscocle.com/empleos-en-{localidad}.php"
+    },
+    "localidades": { "penonome": "penonome", "aguadulce": "aguadulce" },
+    "nota": "Solo Coclé. No busca por palabra. Cada oferta muestra su fecha de publicación."
+  },
+  {
+    "id": "linkedin",
+    "nombre": "LinkedIn Jobs",
+    "nivel": 1,
+    "estado": "CONFIRMADA",
+    "activa": true,
+    "url": "https://www.linkedin.com/jobs/",
+    "plantillas": {
+      "palabraLugar": "https://www.linkedin.com/jobs/search/?keywords={q}&location={loc}"
+    },
+    "formatoPalabra": "encode",
+    "formatoLugar": "linkedin",
+    "nota": "Las publicaciones de reclutadores se capturan a mano con Compartir."
+  },
+  {
+    "id": "konzerta",
+    "nombre": "Konzerta",
+    "nivel": 1,
+    "estado": "CONFIRMADA CON LIMITACIONES",
+    "activa": true,
+    "url": "https://www.konzerta.com/",
+    "plantillas": {
+      "palabra": "https://www.konzerta.com/empleos-busqueda-{q}.html"
+    },
+    "formatoPalabra": "slug",
+    "nota": "Solo por palabra. El filtro de provincia se aplica a mano en la página."
+  },
+  {
+    "id": "konzertaselecta",
+    "nombre": "Konzerta Selecta",
+    "nivel": 1,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://konzertaselecta.hiringroom.com/",
+    "plantillas": {},
+    "nota": "Agencia de reclutamiento; cada vacante tiene su enlace de Hiring Room."
+  },
+  {
+    "id": "computrabajo",
+    "nombre": "Computrabajo",
+    "nivel": 2,
+    "estado": "CONFIRMADA CON LIMITACIONES",
+    "activa": true,
+    "url": "https://pa.computrabajo.com/",
+    "plantillas": {
+      "lugarProvincia": "https://pa.computrabajo.com/empleos-en-{provincia}",
+      "lugarDistrito": "https://pa.computrabajo.com/empleos-en-{provincia}-en-{distrito}"
+    },
+    "nota": "Solo por lugar. Revisar la fecha: aparecen anuncios viejos."
+  },
+  {
+    "id": "indeed",
+    "nombre": "Indeed Panamá",
+    "nivel": 2,
+    "estado": "CONFIRMADA",
+    "activa": true,
+    "url": "https://pa.indeed.com/",
+    "plantillas": {
+      "palabraLugar": "https://pa.indeed.com/jobs?q={q}&l={loc}"
+    },
+    "formatoPalabra": "encode",
+    "formatoLugar": "texto",
+    "nota": ""
+  },
+  {
+    "id": "mipleo",
+    "nombre": "Mipleo Panamá",
+    "nivel": 2,
+    "estado": "CONFIRMADA CON LIMITACIONES",
+    "activa": true,
+    "url": "https://pa.mipleo.com/",
+    "plantillas": {
+      "lugarProvincia": "https://pa.mipleo.com/ofertas-de-trabajo/empleos-{provincia}"
+    },
+    "nota": "Por provincia. Las categorías usan nombres propios del portal (por ejemplo, cajeros-as)."
+  },
+  {
+    "id": "unmejorempleo",
+    "nombre": "Un Mejor Empleo",
+    "nivel": 2,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://www.unmejorempleo.com.pa/",
+    "plantillas": {},
+    "nota": "Publica anuncios de aperturas de nuevas sucursales."
+  },
+  {
+    "id": "encuentra24",
+    "nombre": "Encuentra24 Empleos",
+    "nivel": 2,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://www.encuentra24.com/panama-es/empleos-ofertas-de-trabajos",
+    "plantillas": {},
+    "nota": "Las fichas suelen indicar salario."
+  },
+  {
+    "id": "opcionempleo",
+    "nombre": "Opción Empleo",
+    "nivel": 3,
+    "estado": "CONFIRMADA CON LIMITACIONES",
+    "activa": true,
+    "url": "https://www.opcionempleo.com.pa/",
+    "plantillas": {
+      "lugarProvincia": "https://www.opcionempleo.com.pa/trabajo-empleo/{loc}",
+      "lugarDistrito": "https://www.opcionempleo.com.pa/trabajo-empleo/{loc}"
+    },
+    "formatoLugar": "texto",
+    "nota": "Metabuscador: repite anuncios de otros portales. Confirmar en la fuente original."
+  },
+  {
+    "id": "estascontratado",
+    "nombre": "Estás Contratado",
+    "nivel": 3,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://www.estascontratado.com/",
+    "plantillas": {},
+    "nota": "Precaución: verificar cada oferta antes de compartir."
+  },
+  {
+    "id": "buscojobs",
+    "nombre": "BuscoJobs Panamá",
+    "nivel": 3,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://www.buscojobs.com.pa/",
+    "plantillas": {},
+    "nota": ""
+  },
+  {
+    "id": "acciontrabajo",
+    "nombre": "Acción Trabajo",
+    "nivel": 3,
+    "estado": "POR VALIDAR",
+    "activa": true,
+    "url": "https://acciontrabajo.com.pa/",
+    "plantillas": {},
+    "nota": ""
+  },
+  {
+    "id": "panamaempresarial",
+    "nombre": "Panamá Empresarial",
+    "nivel": 3,
+    "estado": "POR VALIDAR",
+    "activa": false,
+    "url": "https://www.panamaempresarial.com/",
+    "plantillas": {},
+    "nota": "Por evaluar antes de activarla."
+  },
+  {
+    "id": "toptrabajos",
+    "nombre": "TopTrabajos",
+    "nivel": 3,
+    "estado": "POR VALIDAR",
+    "activa": false,
+    "url": "https://www.toptrabajos.com/",
+    "plantillas": {},
+    "nota": "Por evaluar antes de activarla."
+  },
+  {
+    "id": "gigajob",
+    "nombre": "GigaJob",
+    "nivel": 3,
+    "estado": "POR VALIDAR",
+    "activa": false,
+    "url": "https://pa.gigajob.com/",
+    "plantillas": {},
+    "nota": "Por evaluar antes de activarla."
+  },
+  {
+    "id": "empleosnet",
+    "nombre": "Empleos.net",
+    "nivel": 3,
+    "estado": "POR VALIDAR",
+    "activa": false,
+    "url": "https://empleos.net/",
+    "plantillas": {},
+    "nota": "Por evaluar antes de activarla."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "city-mall-penonome",
+    "nombre": "City Mall Penonomé",
+    "actividad": "Centro comercial",
+    "provincia": "cocle",
+    "distrito": "penonome",
+    "notas": "Investigar la administración y los comercios de sus locales."
+  },
+  {
+    "id": "el-costo-boulevard",
+    "nombre": "El Costo – Boulevard Penonomé",
+    "actividad": "Almacén",
+    "provincia": "cocle",
+    "distrito": "penonome",
+    "notas": ""
+  },
+  {
+    "id": "nuevo-nome",
+    "nombre": "Nuevo Nomé",
+    "actividad": "Centro comercial",
+    "provincia": "cocle",
+    "distrito": "penonome",
+    "notas": "Investigar la administración y los comercios de sus locales."
+  },
+  {
+    "id": "penonome-shop-center",
+    "nombre": "Penonomé Shop Center",
+    "actividad": "Centro comercial",
+    "provincia": "cocle",
+    "distrito": "penonome",
+    "notas": "Investigar la administración y los comercios de sus locales."
+  }
+]

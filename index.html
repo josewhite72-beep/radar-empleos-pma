@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="description" content="Herramienta personal para encontrar vacantes y compartirlas por WhatsApp.">
+  <title>Radar Empleo Panamá</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>RADAR EMPLEO PANAMÁ</h1>
+        <p class="brand-sub">Las oportunidades no deberían pasar desapercibidas</p>
+      </div>
+    </div>
+    <div class="loc-selectors">
+      <label class="sr-only" for="sel-provincia">Provincia</label>
+      <select id="sel-provincia" aria-label="Provincia activa"></select>
+      <label class="sr-only" for="sel-distrito">Distrito</label>
+      <select id="sel-distrito" aria-label="Distrito"></select>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="main">
+    <!-- INICIO -->
+    <section id="view-inicio" class="view" data-view="inicio">
+      <div class="stats" id="stats"></div>
+      <h2 class="section-title">Oportunidades que no debes dejar pasar</h2>
+      <h3 class="sub-title">Nuevas de los últimos 7 días</h3>
+      <div id="inicio-nuevas" class="card-list"></div>
+      <h3 class="sub-title">Cierran en los próximos 5 días</h3>
+      <div id="inicio-cierran" class="card-list"></div>
+      <h3 class="sub-title">Aperturas anunciadas</h3>
+      <div id="inicio-aperturas" class="card-list"></div>
+    </section>
+
+    <!-- RONDA -->
+    <section id="view-ronda" class="view" data-view="ronda" hidden>
+      <h2 class="section-title">Ronda diaria</h2>
+      <p class="hint" id="ronda-contexto"></p>
+      <div class="field-row">
+        <label for="ronda-familia">Familia</label>
+        <select id="ronda-familia"></select>
+      </div>
+      <div class="chips" id="ronda-palabras" role="radiogroup" aria-label="Palabra de búsqueda"></div>
+      <div class="field-row">
+        <label for="ronda-palabra-libre">Otra palabra</label>
+        <input id="ronda-palabra-libre" type="search" placeholder="Escribe y se usa en lugar de la elegida">
+      </div>
+      <div id="ronda-lista" class="card-list"></div>
+    </section>
+
+    <!-- VACANTES -->
+    <section id="view-vacantes" class="view" data-view="vacantes" hidden>
+      <h2 class="section-title">Vacantes</h2>
+      <input id="vac-buscar" type="search" class="search" placeholder="¿Qué empleo buscas?" aria-label="Buscar vacantes">
+      <details class="filters">
+        <summary>Filtros</summary>
+        <div class="filters-grid">
+          <label>Familia <select id="f-familia"></select></label>
+          <label>Empresa <select id="f-empresa"></select></label>
+          <label>Modalidad
+            <select id="f-modalidad">
+              <option value="">Todas</option>
+              <option value="presencial">Presencial</option>
+              <option value="hibrido">Híbrido</option>
+              <option value="remoto">Remoto</option>
+            </select>
+          </label>
+          <label>Estado
+            <select id="f-estado">
+              <option value="activas">Activas (verificadas y publicadas)</option>
+              <option value="">Todos</option>
+              <option value="VERIFICADA">Verificada</option>
+              <option value="PUBLICADA">Publicada</option>
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="VENCIDA">Vencida</option>
+              <option value="DESCARTADA">Descartada</option>
+            </select>
+          </label>
+          <label>Compartida
+            <select id="f-compartida">
+              <option value="">Todas</option>
+              <option value="no">No compartidas</option>
+              <option value="si">Ya compartidas</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn-link" id="f-limpiar">Limpiar filtros</button>
+      </details>
+      <div class="toolbar">
+        <span id="vac-contador" class="hint"></span>
+        <button type="button" class="btn small" id="btn-modo-resumen">Armar resumen</button>
+      </div>
+      <div id="resumen-barra" class="resumen-barra" hidden>
+        <span id="resumen-contador">0 seleccionadas (máx. 8)</span>
+        <button type="button" class="btn small primary" id="btn-generar-resumen">Generar mensaje</button>
+        <button type="button" class="btn small" id="btn-cancelar-resumen">Cancelar</button>
+      </div>
+      <div id="vac-lista" class="card-list"></div>
+    </section>
+
+    <!-- EMPRESAS -->
+    <section id="view-empresas" class="view" data-view="empresas" hidden>
+      <h2 class="section-title">Empresas en el radar</h2>
+      <div class="toolbar">
+        <label class="check"><input type="checkbox" id="emp-solo-aperturas"> Solo con apertura anunciada</label>
+        <button type="button" class="btn small primary" id="btn-nueva-empresa">Agregar empresa</button>
+      </div>
+      <div id="emp-lista" class="card-list"></div>
+    </section>
+
+    <!-- MÁS: RESPALDO Y AJUSTES -->
+    <section id="view-mas" class="view" data-view="mas" hidden>
+      <h2 class="section-title">Respaldo</h2>
+      <div class="panel">
+        <p id="respaldo-estado" class="hint"></p>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-exportar-json">Exportar respaldo (JSON)</button>
+          <button type="button" class="btn" id="btn-exportar-csv">Exportar vacantes (CSV)</button>
+        </div>
+        <label class="btn file-btn">Importar respaldo
+          <input type="file" id="inp-importar" accept="application/json,.json" hidden>
+        </label>
+        <p class="hint">Importar reemplaza todos los datos actuales por los del archivo.</p>
+      </div>
+
+      <h2 class="section-title">Ajustes</h2>
+      <details class="panel">
+        <summary>Plantillas de mensaje</summary>
+        <label for="tpl-individual">Vacante individual</label>
+        <textarea id="tpl-individual" rows="12"></textarea>
+        <label for="tpl-resumen-cabecera">Resumen: encabezado</label>
+        <textarea id="tpl-resumen-cabecera" rows="2"></textarea>
+        <label for="tpl-resumen-item">Resumen: cada vacante</label>
+        <textarea id="tpl-resumen-item" rows="2"></textarea>
+        <label for="tpl-resumen-pie">Resumen: pie</label>
+        <textarea id="tpl-resumen-pie" rows="2"></textarea>
+        <p class="hint">Marcadores: {puesto} {empresa} {lugar} {modalidad} {salario} {requisitos} {como_postular} {fecha_cierre} {enlace} {fuente} {ultima_verificacion} {provincia} {fecha} {n}. La línea de un marcador vacío no se envía.</p>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-guardar-plantillas">Guardar plantillas</button>
+          <button type="button" class="btn" id="btn-restaurar-plantillas">Restaurar originales</button>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary>Familias y palabras clave</summary>
+        <p class="hint">Una familia por bloque; palabras separadas por comas.</p>
+        <div id="aj-familias"></div>
+        <button type="button" class="btn primary" id="btn-guardar-familias">Guardar familias</button>
+      </details>
+
+      <details class="panel">
+        <summary>Fuentes y plantillas de búsqueda</summary>
+        <p class="hint">Marcadores: {q} palabra, {loc} lugar en texto, {provincia} y {distrito} en slug, {localidad} según la tabla de la fuente.</p>
+        <div id="aj-fuentes"></div>
+      </details>
+
+      <details class="panel">
+        <summary>Ubicaciones</summary>
+        <p class="hint">Distritos separados por comas. Coclé viene completa; agrega las demás cuando las uses.</p>
+        <div id="aj-ubicaciones"></div>
+        <button type="button" class="btn primary" id="btn-guardar-ubicaciones">Guardar ubicaciones</button>
+      </details>
+
+      <details class="panel">
+        <summary>Restaurar catálogos</summary>
+        <p class="hint">Vuelve a cargar familias, ubicaciones y fuentes desde los archivos originales. No toca vacantes, empresas ni envíos.</p>
+        <button type="button" class="btn danger" id="btn-restaurar-catalogos">Restaurar catálogos</button>
+      </details>
+
+      <p class="footer-note">PanaMentorLabs · @Barrigon by Teacher White<br>«Las oportunidades están ahí. Nosotros te ayudamos a encontrarlas».</p>
+    </section>
+  </main>
+
+  <button type="button" class="fab" id="fab-nueva" aria-label="Registrar vacante">+</button>
+
+  <nav class="bottomnav" aria-label="Secciones">
+    <button type="button" data-go="inicio" class="active"><span class="ico">⌂</span>Inicio</button>
+    <button type="button" data-go="ronda"><span class="ico">◎</span>Ronda</button>
+    <button type="button" data-go="vacantes"><span class="ico">☰</span>Vacantes</button>
+    <button type="button" data-go="empresas"><span class="ico">▦</span>Empresas</button>
+    <button type="button" data-go="mas"><span class="ico">⋯</span>Más</button>
+  </nav>
+
+  <!-- DIÁLOGO: VACANTE -->
+  <dialog id="dlg-vacante" class="sheet">
+    <form id="form-vacante" method="dialog" novalidate>
+      <div class="sheet-head">
+        <h2 id="dlg-vacante-titulo">Registrar vacante</h2>
+        <button type="button" class="btn-icon" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div id="vac-avisos" class="avisos"></div>
+      <details id="vac-texto-original-box" class="panel" hidden>
+        <summary>Texto compartido</summary>
+        <textarea id="vac-texto-original" rows="6" readonly></textarea>
+      </details>
+      <input type="hidden" id="vac-id">
+      <label>Puesto *<input id="vac-puesto" required autocomplete="off"></label>
+      <label>Empresa<input id="vac-empresa" list="dl-empresas" autocomplete="off" placeholder="No indicada"></label>
+      <datalist id="dl-empresas"></datalist>
+      <label>Familia *<select id="vac-familia" required></select></label>
+      <div class="grid2">
+        <label>Provincia *<select id="vac-provincia" required></select></label>
+        <label>Distrito<select id="vac-distrito"></select></label>
+      </div>
+      <label>Localidad o corregimiento<input id="vac-localidad" autocomplete="off"></label>
+      <div class="grid2">
+        <label>Modalidad
+          <select id="vac-modalidad">
+            <option value="">No indicada</option>
+            <option value="presencial">Presencial</option>
+            <option value="hibrido">Híbrido</option>
+            <option value="remoto">Remoto</option>
+          </select>
+        </label>
+        <label>Jornada<input id="vac-jornada" autocomplete="off"></label>
+      </div>
+      <label>Salario (solo si está publicado)<input id="vac-salario" autocomplete="off"></label>
+      <div class="grid2">
+        <label>Experiencia<input id="vac-experiencia" autocomplete="off"></label>
+        <label>Nivel educativo<input id="vac-educacion" autocomplete="off"></label>
+      </div>
+      <label>Requisitos (1 a 4 líneas)<textarea id="vac-requisitos" rows="3"></textarea></label>
+      <label>Cómo postular *<textarea id="vac-como" rows="2" placeholder="Enlace, correo o dirección publicados"></textarea></label>
+      <label>Enlace de la fuente *<input id="vac-enlace" type="url" inputmode="url" placeholder="https://"></label>
+      <label>Fuente *<input id="vac-fuente" list="dl-fuentes" autocomplete="off"></label>
+      <datalist id="dl-fuentes"></datalist>
+      <div class="grid2">
+        <label>Publicada el<input id="vac-fpub" type="date"></label>
+        <label>Cierra el<input id="vac-fcierre" type="date"></label>
+      </div>
+      <div class="grid2">
+        <label>Última verificación *<input id="vac-fverif" type="date" required></label>
+        <label>Estado *
+          <select id="vac-estado">
+            <option value="PUBLICADA">Publicada</option>
+            <option value="VERIFICADA">Verificada</option>
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="VENCIDA">Vencida</option>
+            <option value="DESCARTADA">Descartada</option>
+          </select>
+        </label>
+      </div>
+      <label>Notas personales (no se envían)<textarea id="vac-notas" rows="2"></textarea></label>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger" id="btn-borrar-vacante" hidden>Borrar</button>
+        <button type="button" class="btn" id="btn-guardar-pendiente">Guardar como pendiente</button>
+        <button type="submit" class="btn primary" id="btn-guardar-vacante">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIÁLOGO: EMPRESA -->
+  <dialog id="dlg-empresa" class="sheet">
+    <form id="form-empresa" method="dialog" novalidate>
+      <div class="sheet-head">
+        <h2 id="dlg-empresa-titulo">Empresa</h2>
+        <button type="button" class="btn-icon" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <input type="hidden" id="emp-id">
+      <label>Nombre comercial *<input id="emp-nombre" required autocomplete="off"></label>
+      <label>Razón social<input id="emp-razon" autocomplete="off"></label>
+      <label>Actividad<input id="emp-actividad" autocomplete="off" placeholder="Almacén, supermercado, farmacia…"></label>
+      <div class="grid2">
+        <label>Provincia<select id="emp-provincia"></select></label>
+        <label>Distrito<select id="emp-distrito"></select></label>
+      </div>
+      <label>Dirección o centro comercial<input id="emp-direccion" autocomplete="off"></label>
+      <label>Página web<input id="emp-web" type="url" inputmode="url" placeholder="https://"></label>
+      <label>Página «Trabaja con nosotros»<input id="emp-trabaja" type="url" inputmode="url" placeholder="https://"></label>
+      <label>Correo de RR. HH. publicado<input id="emp-correo" type="email" inputmode="email"></label>
+      <label>Redes oficiales (enlaces, uno por línea)<textarea id="emp-redes" rows="2"></textarea></label>
+      <fieldset class="panel">
+        <legend>Apertura</legend>
+        <label class="check"><input type="checkbox" id="emp-apertura"> Anunció apertura de nueva sucursal</label>
+        <div class="grid2">
+          <label>Fecha estimada<input id="emp-apertura-fecha" type="date"></label>
+          <label>Fuente del anuncio<input id="emp-apertura-fuente" type="url" inputmode="url" placeholder="https://"></label>
+        </div>
+      </fieldset>
+      <label>Notas<textarea id="emp-notas" rows="2"></textarea></label>
+      <label>Última revisión<input id="emp-revision" type="date"></label>
+      <div id="emp-vacantes" class="emp-vacantes"></div>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger" id="btn-borrar-empresa" hidden>Borrar</button>
+        <button type="submit" class="btn primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIÁLOGO: COMPARTIR -->
+  <dialog id="dlg-compartir" class="sheet">
+    <div class="sheet-head">
+      <h2>Compartir por WhatsApp</h2>
+      <button type="button" class="btn-icon" data-close aria-label="Cerrar">✕</button>
+    </div>
+    <div id="compartir-avisos" class="avisos"></div>
+    <label for="compartir-texto">Mensaje (puedes editarlo)</label>
+    <textarea id="compartir-texto" rows="14"></textarea>
+    <label for="compartir-destino">Enviado a (grupo o persona)</label>
+    <input id="compartir-destino" list="dl-destinos" autocomplete="off" placeholder="Ej.: Grupo Empleos Penonomé">
+    <datalist id="dl-destinos"></datalist>
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-copiar">Copiar</button>
+      <button type="button" class="btn primary" id="btn-compartir">Compartir</button>
+    </div>
+    <button type="button" class="btn full" id="btn-registrar-envio">Registrar envío</button>
+    <p class="hint" id="compartir-envios"></p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

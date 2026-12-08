@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
+  <title>Radar Empleo Panamá · Captura</title>
+  <script>
+    // Destino del Share Target de Android: pasa lo compartido a la app principal.
+    var p = new URLSearchParams(location.search);
+    p.set('captura', '1');
+    location.replace('./index.html?' + p.toString());
+  </script>
+</head>
+<body>
+  <p>Abriendo Radar Empleo…</p>
+</body>
+</html>
